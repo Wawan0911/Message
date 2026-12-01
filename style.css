@@ -257,10 +257,11 @@ main{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:64px 14px 
 .tix .hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
 .tix .hd h1{margin:0;padding:0;border:0;text-align:left;font-size:30px}
 .tix .sb{display:block;margin-top:5px;font:700 9px Quicksand,system-ui,sans-serif;letter-spacing:2.5px;color:#b8863b}
-.tix .bq{width:96px;height:auto;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 4px 5px rgba(217,98,106,.28))}
-.tix .gd{display:flex;align-items:center;gap:8px;margin:8px 0 6px}
-.tix .gd span{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#c99a4b,transparent)}
-.tix .gd em{font-style:normal;color:var(--heart);font-size:12px}
+.tix .bq{width:106px;height:auto;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 4px 5px rgba(217,98,106,.28))}
+.tix .gd{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 6px}
+.tix .gd em{font-style:normal;color:var(--heart);font-size:12px;animation:hb 1.6s ease-in-out infinite}
+.tix .gd em:nth-child(odd){font-size:9px;opacity:.6;animation-delay:.3s}
+.tix .gd em:nth-child(3){font-size:17px;opacity:1;animation-delay:0s}
 .tix .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .tix .ft .ask2{margin:0}
 .tix .seal{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#ffe9ec;font-size:20px;background:radial-gradient(circle at 32% 28%,#f0626f,#c22d44 60%,#8f1d33);border:2px dashed rgba(255,255,255,.5);box-shadow:0 3px 8px rgba(143,29,51,.5),inset 0 2px 3px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.25);animation:hb 1.6s ease-in-out infinite}
