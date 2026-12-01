@@ -177,16 +177,33 @@ $('#sv').onclick=async()=>{
  const c=document.createElement('canvas');c.width=640;c.height=820;const x=c.getContext('2d');
  x.fillStyle='#e9a7b0';x.fillRect(0,0,640,820);
  x.fillStyle='#fbf8f4';x.beginPath();x.roundRect(24,24,592,772,36);x.fill();
+ // bingkai emas ganda
+ const g=x.createLinearGradient(24,24,616,796);['#f6e2a2','#c99a4b','#f9e9b0','#b8863b','#f3d98b'].forEach((s,i,a)=>g.addColorStop(i/(a.length-1),s));
+ x.strokeStyle=g;x.lineWidth=6;x.beginPath();x.roundRect(27,27,586,766,34);x.stroke();
+ x.lineWidth=1.5;x.globalAlpha=.7;x.beginPath();x.roundRect(42,42,556,736,24);x.stroke();x.globalAlpha=1;
+ // lope kecil di latar
+ x.fillStyle='rgba(217,98,106,.16)';x.font='26px serif';[[470,300],[560,360],[500,470],[575,560],[455,640],[90,780]].forEach(([a,b])=>x.fillText('♥',a,b));
+ // buket bunga
+ try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString($('.bq')));await im.decode();x.drawImage(im,450,52,140,131)}catch(e){}
  x.fillStyle='#a79aa0';x.font='16px Quicksand,system-ui,sans-serif';x.fillText('ADMIT TWO',64,84);
  x.fillStyle='#4a3a40';x.font='700 64px Caveat,cursive';x.fillText('Tiket kencan',64,160);
- const lb=['UNTUK','KAPAN','ACARA','DRESS CODE','PESAN'],ic=['👤','📅','🟡','👗','💬'];let y=230;
- Object.values(data).forEach((v,i)=>{x.font='20px serif';x.fillText(ic[i],64,y+22);
+ x.fillStyle='#b8863b';x.font='700 13px Quicksand,system-ui,sans-serif';x.fillText('SPECIAL INVITATION',66,188);
+ // garis emas dengan lope
+ const ln=x.createLinearGradient(64,0,576,0);ln.addColorStop(0,'rgba(201,154,75,0)');ln.addColorStop(.5,'#c99a4b');ln.addColorStop(1,'rgba(201,154,75,0)');
+ x.fillStyle=ln;x.fillRect(64,206,512,2);x.fillStyle='#fbf8f4';x.fillRect(300,198,40,18);x.fillStyle='#d9424a';x.font='18px serif';x.textAlign='center';x.fillText('♥',320,214);x.textAlign='left';
+ const lb=['UNTUK','KAPAN','ACARA','DRESS CODE','PESAN'],ic=['👤','📅','🟡','👗','💬'];let y=250;
+ Object.values(data).forEach((v,i)=>{x.fillStyle='#4a3a40';x.font='20px serif';x.fillText(ic[i],64,y+22);
   x.fillStyle='#a79aa0';x.font='14px Quicksand,system-ui,sans-serif';x.fillText(lb[i],104,y);
   x.fillStyle='#4a3a40';x.font='600 34px Caveat,cursive';
   const w=v.split(' ');let l='',yy=y+34;w.forEach(t=>{if(x.measureText(l+t).width>480){x.fillText(l,104,yy);l='';yy+=34}l+=t+' '});x.fillText(l,104,yy);y=yy+54});
- x.fillStyle='#a79aa0';x.font='italic 600 32px Caveat,cursive';x.fillText('Would you like to go out with me?',64,760);
+ x.fillStyle='#a79aa0';x.font='italic 600 32px Caveat,cursive';x.fillText('Would you like to go out with me?',64,764);
+ // segel lope
+ const sg=x.createRadialGradient(540,722,3,546,730,38);sg.addColorStop(0,'#f0626f');sg.addColorStop(.6,'#c22d44');sg.addColorStop(1,'#8f1d33');
+ x.fillStyle=sg;x.beginPath();x.arc(552,728,32,0,Math.PI*2);x.fill();
+ x.setLineDash([5,4]);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.arc(552,728,25,0,Math.PI*2);x.stroke();x.setLineDash([]);
+ x.fillStyle='#ffe9ec';x.font='30px serif';x.textAlign='center';x.fillText('♥',552,739);x.textAlign='left';
  const u=c.toDataURL('image/png');$('#mimg').src=u;$('#dl').href=u;$('#modal').classList.add('on')};
-
+ 
 // bagian untuk tutup gambar tiket
 $('#mc').onclick=()=>$('#modal').classList.remove('on');
 
