@@ -183,7 +183,7 @@ $('#sv').onclick=async()=>{
  x.lineWidth=1.5;x.globalAlpha=.7;x.beginPath();x.roundRect(42,42,556,736,24);x.stroke();x.globalAlpha=1;
  // lope kecil di latar
  x.fillStyle='rgba(217,98,106,.16)';x.font='26px serif';[[470,300],[560,360],[500,470],[575,560],[455,640],[90,780]].forEach(([a,b])=>x.fillText('♥',a,b));
- // buket bunga
+ // buket bunga 
  try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString($('.bq')));await im.decode();x.drawImage(im,450,52,140,131)}catch(e){}
  x.fillStyle='#a79aa0';x.font='16px Quicksand,system-ui,sans-serif';x.fillText('ADMIT TWO',64,84);
  x.fillStyle='#4a3a40';x.font='700 64px Caveat,cursive';x.fillText('Tiket kencan',64,160);
