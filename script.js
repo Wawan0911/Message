@@ -188,9 +188,8 @@ $('#sv').onclick=async()=>{
  x.fillStyle='#a79aa0';x.font='16px Quicksand,system-ui,sans-serif';x.fillText('ADMIT TWO',64,84);
  x.fillStyle='#4a3a40';x.font='700 64px Caveat,cursive';x.fillText('Tiket kencan',64,160);
  x.fillStyle='#b8863b';x.font='700 13px Quicksand,system-ui,sans-serif';x.fillText('SPECIAL INVITATION',66,188);
- // garis emas dengan lope
- const ln=x.createLinearGradient(64,0,576,0);ln.addColorStop(0,'rgba(201,154,75,0)');ln.addColorStop(.5,'#c99a4b');ln.addColorStop(1,'rgba(201,154,75,0)');
- x.fillStyle=ln;x.fillRect(64,206,512,2);x.fillStyle='#fbf8f4';x.fillRect(300,198,40,18);x.fillStyle='#d9424a';x.font='18px serif';x.textAlign='center';x.fillText('♥',320,214);x.textAlign='left';
+  // deretan lope
+ x.fillStyle='#d9424a';x.textAlign='center';[[-88,16,.6],[-44,22,.85],[0,32,1],[44,22,.85],[88,16,.6]].forEach(([dx,s,a])=>{x.globalAlpha=a;x.font=s+'px serif';x.fillText('♥',320+dx,214)});x.globalAlpha=1;x.textAlign='left';
  const lb=['UNTUK','KAPAN','ACARA','DRESS CODE','PESAN'],ic=['👤','📅','🟡','👗','💬'];let y=250;
  Object.values(data).forEach((v,i)=>{x.fillStyle='#4a3a40';x.font='20px serif';x.fillText(ic[i],64,y+22);
   x.fillStyle='#a79aa0';x.font='14px Quicksand,system-ui,sans-serif';x.fillText(lb[i],104,y);
