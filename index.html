@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Message</title>
+<!-- bagian untuk font dan tampilan -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pixelify+Sans:wght@400;600&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- bagian untuk latar hati melayang -->
+<div id="hearts"></div>
+<main>
+
+<!-- bagian untuk layar awal: amplop dan busur -->
+<section class="step on" id="s0"><div id="intro">
+ <div id="env"><div class="v"></div><div class="hh pulse">♥</div><div class="paper"><span>Just For You</span><i>♥</i></div><div class="flap"></div></div>
+  <div class="from"><b>♥</b> From <span id="sn">Wan</span> For You <b>♥</b></div>
+  <div id="bow"><i id="bo" style="position:absolute;left:50%;top:65%;width:0;height:0"></i>
+    <svg id="arr" viewBox="0 0 150 80" height="80"><line x1="75" y1="14" x2="75" y2="80" stroke="#b9876a" stroke-width="3"/><path d="M75 0l-7 16h14z" fill="#d9424a"/><path d="M75 66l-6 12M75 66l6 12" stroke="#d9424a" stroke-width="2"/></svg>
+    <svg id="bs" viewBox="0 0 150 60" style="top:70px"><path id="str" d="M8 22Q75 22 142 22" fill="none" stroke="#e8d7b8" stroke-width="2"/><path d="M6 24Q75 -6 144 24Q75 8 6 24z" fill="#c8923a" stroke="#a9722a" stroke-width="3"/></svg>
+  </div>
+  <div class="hint">Aim &amp; release to shoot Cupid’s arrow ♥</div>
+</div></section>
+
+<!-- bagian untuk pertanyaan dengan kucing -->
+<section class="step" id="s1"><div class="win"><div class="tb">PLEASE<span><u>×</u></span></div><div class="dots">♥ · ♥ · ♥</div>
+  <div class="ask gh"><h2>Kamu ada waktu buat aku nggak?</h2>
+  <svg viewBox="0 0 16 14" shape-rendering="crispEdges" id="cat"></svg><div class="say" id="say"></div>
+  <div class="btns"><button class="px" id="yes">YES</button><button class="px" id="no">NO</button></div></div></div></section>
+
+<!-- bagian untuk layar setelah menjawab YES -->
+<section class="step" id="s2"><div class="win"><div class="tb">PLEASE<span><u>×</u></span></div><div class="dots">♥ · ♥ · ♥</div>
+  <div class="ask gh"><h2>Yayyy! <span style="color:var(--heart)">♥</span></h2>
+  <svg viewBox="0 0 16 14" shape-rendering="crispEdges" class="cat2"></svg>
+  <p class="note" style="margin:14px 4px 16px">Makasih udah bilang iya… aku seneng banget ♥</p>
+  <button class="pill" data-go="3">Lanjut ›</button></div></div></section>
+
+<!-- bagian untuk memilih tanggal dan jam -->
+<section class="step" id="s3"><div class="win gh"><div class="tb">DATE PLANNER<span><u>×</u></span></div>
+  <div class="in"><p class="sup">buat kamu</p><h1>Kapan nih kamu free?</h1>
+  <label class="fld"><span style="flex:0">📅</span><input type="date" id="dt"></label><div class="cap" id="dtx"></div>
+  <div class="chips" id="per"><button class="chip" data-t="09:00">Pagi</button><button class="chip" data-t="12:00">Siang</button><button class="chip sel" data-t="17:00">Sore</button><button class="chip" data-t="19:00">Malam</button></div>
+  <label class="fld"><span id="tmx" hidden>17:00</span><span style="flex:0">🕔</span><input type="time" id="tm" value="17:00"></label>
+  <div style="margin-top:14px"><button class="pill" data-go="4">Lanjut</button></div></div></div></section>
+
+<!-- bagian untuk memilih aktivitas -->
+<section class="step" id="s4"><div class="win gh"><div class="tb">DATE PLANNER<span><u>×</u></span></div>
+  <div class="in"><button class="back" data-go="3">←</button><p class="sup">rencana kita</p><h1>Nanti kita ngapain?</h1>
+  <div class="grid" id="acts"></div>
+  <input class="txt" id="ai" placeholder="atau tulis ide kamu...">
+  <button class="pill" id="okAct">Oke</button></div></div></section>
+
+<!-- bagian untuk memilih dress code -->
+<section class="step" id="s5"><div class="win gh"><div class="tb">DATE PLANNER<span><u>×</u></span></div>
+  <div class="in"><button class="back" data-go="4">←</button><p class="sup">biar makin niat</p><h1>Dress code-nya?</h1>
+  <div class="chips" id="dr"></div>
+  <input class="txt" id="di" placeholder="atau tulis sendiri...">
+  <button class="pill" data-go="6">Lanjut</button></div></div></section>
+
+<!-- bagian untuk menulis pesan -->
+<section class="step" id="s6"><div class="win gh"><div class="tb">DATE PLANNER<span><u>×</u></span></div>
+  <div class="in"><button class="back" data-go="5">←</button><p class="sup">terakhir</p><h1>Ada pesan buat <span class="sn">Wan</span>?</h1>
+  <input class="txt" id="mi" placeholder="Tulis pesan kamu di sini...">
+  <button class="pill" id="mk">Bikin tiketnya</button></div></div></section>
+
+<!-- bagian untuk tiket kencan -->
+<section class="step" id="s7"><div class="win gh"><div class="tb">DATE PLANNER<span><u>×</u></span></div>
+  <div class="yay">Yeay, it’s a date!</div>
+  <div class="in tix"><div class="top"><span>ADMIT TWO</span><b>♥</b></div><h1>Tiket kencan</h1><div id="rows"></div>
+  <div class="ask2">Would you like to go out with me?</div></div>
+  <div class="row2"><button class="b1" id="sv">⬇ Simpan tiket</button><a class="b2" id="wa" target="_blank" rel="noopener">Share WhatsApp</a></div></div></section>
+</main>
+
+<!-- bagian untuk lagu -->
+<audio id="bgm" loop preload="auto"></audio>
+<!-- bagian untuk tombol musik -->
+<button class="tg" id="mu" aria-label="Putar atau jeda musik">🔇</button>
+<!-- bagian untuk tombol tema terang dan gelap -->
+<button class="tg" id="tg" aria-label="Ganti tema terang atau gelap"></button>
+<!-- bagian untuk pesan kecil -->
+<div id="toast"></div>
+<!-- bagian untuk kotak saran ke WhatsApp -->
+<div id="fb"><div class="tb">INFO ♥<button id="fbx" class="px" style="padding:0 7px;box-shadow:none" aria-label="Tutup">×</button></div>
+<div class="fbb"><b>Halaman ini masih tahap pengembangan ♥</b><p>Ada saran, kritik, atau pendapat? Tulis di sini, nanti terkirim ke WhatsApp aku.</p>
+<input class="txt" id="fbn" placeholder="Nama kamu (boleh kosong)"><textarea class="txt" id="fbt" rows="3" placeholder="Tulis pendapatmu..."></textarea>
+<a class="pill" id="fbs" target="_blank" rel="noopener">Kirim ke WhatsApp</a></div></div>
+<!-- bagian untuk tombol love di kanan bawah -->
+<button class="av" id="avb" aria-label="Info dan saran">♥</button><!-- bagian untuk gambar tiket yang disimpan -->
+<div id="modal"><p>Tekan lama / klik kanan gambar untuk menyimpan</p><img id="mimg" alt="Tiket kencan"><a id="dl" download="Tiket_kencan.png">Download PNG</a><button id="mc">Tutup</button></div>
+
+<!-- bagian untuk kode JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
